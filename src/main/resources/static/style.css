@@ -165,3 +165,82 @@ h1 i { font-size: 3rem; } /* Розмір іконки */
 }
 
 .action-icon.edit
+
+
+    /* Підсвічування фінального бала */
+.final-score {
+    font-weight: bold;
+    color: #00ff88; /* Яскраво-зелений для результату */
+}
+
+.score-badge {
+    background: rgba(0, 255, 136, 0.1);
+    border: 1px solid rgba(0, 255, 136, 0.3);
+    padding: 5px 10px;
+    border-radius: 8px;
+    display: inline-block;
+}
+
+/* Стиль для назви телефону */
+.alt-name {
+    font-size: 1.1rem;
+    letter-spacing: 0.5px;
+}
+
+/* Ефект для першого місця (переможця) */
+.table-glass tbody tr:first-child {
+    background: rgba(255, 215, 0, 0.05);
+    border-left: 4px solid gold;
+}
+
+/* Контейнер на всю ширину для таблиці */
+.full-width {
+    max-width: 1200px;
+    margin: 20px auto;
+}
+
+.table-wrapper {
+    overflow-x: auto; /* Щоб таблиця не вилазила на маленьких екранах */
+    margin: 20px 0;
+}
+
+.actions {
+    display: flex;
+    gap: 15px;
+    justify-content: center;
+    margin-top: 30px;
+}
+
+/* Контейнер для позиціонування */
+.back-navigation {
+    margin-bottom: 20px;
+    display: flex;
+    justify-content: flex-start;
+}
+
+/* Стиль кнопки "Назад" */
+.btn-back {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 20px;
+    font-size: 0.9rem;
+    background: rgba(255, 255, 255, 0.05); /* Більш прозора за основні кнопки */
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    transition: all 0.3s ease;
+}
+
+.btn-back:hover {
+    background: rgba(255, 255, 255, 0.15);
+    border-color: rgba(255, 255, 255, 0.4);
+    transform: translateX(-5px); /* Ефект руху вліво при наведенні */
+}
+
+.btn-back i {
+    font-size: 0.8rem;
+    transition: transform 0.3s ease;
+}
+
+.btn-back:hover i {
+    transform: translateX(-3px);
+}

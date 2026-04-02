@@ -10,9 +10,8 @@ public interface AlternativeService {
 
     Alternative getById(Long id);
 
-    void save(Alternative alternative);
+    Alternative save(Alternative alternative);
 
     void delete(Long id);
-
 
 }

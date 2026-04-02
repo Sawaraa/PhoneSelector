@@ -10,4 +10,6 @@ import java.util.List;
 public interface EvaluationRepository extends JpaRepository<Evaluation, Long> {
 
     List<Evaluation> findByAlternativeId(Long alternativeId);
+    void deleteByAlternativeId(Long alternativeId);
+    void deleteByCriterionId(Long criterionId);
 }

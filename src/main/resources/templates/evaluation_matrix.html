@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Матриця оцінювання</title>
+    <link rel="stylesheet" th:href="@{/style.css}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+<div class="glass-container full-width">
+    <header>
+        <div class="back-navigation">
+            <a th:href="@{/}" class="btn-glass btn-back">
+                <i class="fas fa-arrow-left"></i> Назад до результатів
+            </a>
+        </div>
+        <h1><i class="fas fa-table"></i> Матриця оцінювання</h1>
+        <p>Вхідні дані (оцінки альтернатив за кожним критерієм)</p>
+    </header>
+
+    <div class="table-wrapper">
+        <table class="table-glass">
+            <thead>
+            <tr>
+                <th>Модель телефону</th>
+                <th th:each="crit : ${criteria}">
+                    <span th:text="${crit.name}">Критерій</span>
+                    <br>
+                    <small th:text="'(' + ${crit.type} + ')'" style="opacity: 0.6;"></small>
+                </th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr th:each="alt : ${alternatives}">
+                <td th:text="${alt.name}" style="font-weight: bold;">Назва</td>
+                <td th:each="crit : ${criteria}">
+                            <span th:each="eval : ${allEvaluations}"
+                                  th:if="${eval.alternative.id == alt.id && eval.criterion.id == crit.id}"
+                                  th:text="${eval.value}">
+                                0
+                            </span>
+                </td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+</body>
+</html>

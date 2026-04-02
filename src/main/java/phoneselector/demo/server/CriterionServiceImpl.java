@@ -3,6 +3,7 @@ package phoneselector.demo.server;
 import org.springframework.stereotype.Service;
 import phoneselector.demo.model.Criterion;
 import phoneselector.demo.repository.CriterionRepository;
+import phoneselector.demo.repository.EvaluationRepository;
 
 import java.util.List;
 
@@ -10,9 +11,11 @@ import java.util.List;
 public class CriterionServiceImpl implements CriterionService{
 
     private final CriterionRepository criterionRepository;
+    private final EvaluationRepository evaluationRepository;
 
-    public CriterionServiceImpl(CriterionRepository criterionRepository) {
+    public CriterionServiceImpl(CriterionRepository criterionRepository, EvaluationService evaluationService, EvaluationRepository evaluationRepository) {
         this.criterionRepository = criterionRepository;
+        this.evaluationRepository = evaluationRepository;
     }
 
     @Override
@@ -46,9 +49,7 @@ public class CriterionServiceImpl implements CriterionService{
 
     @Override
     public void delete(Long id) {
-        if (!criterionRepository.existsById(id)) {
-            throw new RuntimeException("Критерій не знайдено, видалення неможливе");
-        }
+        evaluationRepository.deleteByCriterionId(id);
         criterionRepository.deleteById(id);
     }
 }

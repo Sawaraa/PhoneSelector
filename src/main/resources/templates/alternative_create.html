@@ -10,30 +10,37 @@
 
 <div class="glass-container" style="max-width: 600px;"> <h1><i class="bi bi-plus-square"></i> Додати телефон</h1>
 
-    <form th:action="@{/alternative/save}" th:object="${alternative}" method="post">
-        <input type="hidden" th:field="*{id}" />
+    <form th:action="@{/alternative/save}" th:object="${form}" method="post">
+        <input type="hidden" th:field="*{alternative.id}" />
 
         <div class="form-group">
-            <label for="name" class="form-label-big">Назва телефону:</label>
-            <input type="text" id="name" th:field="*{name}" class="input-glass"
-                   placeholder="Наприклад: iPhone 15 Pro, Samsung S24..." required>
+            <label class="form-label-big">Назва телефону:</label>
+            <input type="text" th:field="*{alternative.name}" class="input-glass" required>
         </div>
 
         <div class="form-group">
-            <label for="description" class="form-label-big">Опис:</label>
-            <textarea id="description" th:field="*{description}" class="input-glass"
-                      rows="5" placeholder="Вкажіть колір, магазин або особливості..."></textarea>
+            <label class="form-label-big">Опис:</label>
+            <textarea th:field="*{alternative.description}" class="input-glass" rows="3"></textarea>
         </div>
 
-        <div class="form-actions pt-3 border-top">
-            <a th:href="@{/alternative}" class="btn-glass btn-secondary">
-                <i class="bi bi-arrow-left"></i> Назад
-            </a>
-            <button type="submit" class="btn-glass btn-green">
-                <i class="bi bi-check-circle"></i> Зберегти телефон
-            </button>
+        <h3 style="margin-top: 30px; color: #1a73e8;">Оцінки за критеріями:</h3>
+
+        <div th:each="eval, stat : *{evaluations}" class="form-group"
+             style="background: rgba(255,255,255,0.2); padding: 15px; border-radius: 10px; margin-bottom: 10px;">
+
+            <input type="hidden" th:field="*{evaluations[__${stat.index}__].criterion.id}" />
+
+            <label class="form-label-big" th:text="${eval.criterion.name} + ' (' + ${eval.criterion.type} + '):'"></label>
+
+            <input type="number" step="0.01"
+                   th:field="*{evaluations[__${stat.index}__].value}"
+                   class="input-glass" placeholder="Введіть значення..." required>
         </div>
 
+        <div class="form-actions">
+            <a th:href="@{/alternative}" class="btn-glass btn-secondary">Назад</a>
+            <button type="submit" class="btn-glass btn-green">Зберегти все</button>
+        </div>
     </form>
 
 </div>

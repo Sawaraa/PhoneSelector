@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>СППР — Результати вибору</title>
+    <link rel="stylesheet" th:href="@{/style.css}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+<div class="glass-container full-width">
+    <header>
+        <h1><i class="fas fa-chart-line"></i> Результати прийняття рішень</h1>
+        <p>Метод: Проста адитивна згортка (SAW) з лінійною нормалізацією</p>
+    </header>
+
+    <hr class="separator">
+
+    <div class="table-wrapper">
+        <table class="table-glass">
+            <thead>
+            <tr>
+                <th><i class="fas fa-medal"></i> Місце</th>
+                <th>Модель телефону</th>
+                <th th:each="crit : ${criteria}">
+                    <span th:text="${crit.name}">Критерій</span>
+                    <small th:text="'(w=' + ${crit.weight} + ')'" style="display:block; opacity:0.7;"></small>
+                </th>
+                <th class="highlight-column">Підсумковий бал</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr th:each="alt, iterStat : ${alternatives}">
+                <td th:text="${iterStat.count}">1</td>
+
+                <td class="alt-name">
+                    <i th:if="${iterStat.first}" class="fas fa-crown" style="color: gold;"></i>
+                    <span th:text="${alt.name}">Назва</span>
+                </td>
+
+                <td th:each="crit : ${criteria}">
+                            <span th:each="eval : ${allEvaluations}"
+                                  th:if="${eval.alternative.id == alt.id && eval.criterion.id == crit.id}"
+                                  th:text="${eval.value}">
+                            </span>
+                </td>
+
+                <td class="final-score">
+                    <div class="score-badge" th:text="${ratings[alt.id]}">0.000</div>
+                </td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <div class="actions">
+        <a th:href="@{/alternative}" class="btn-glass secondary">
+            <i class="fas fa-mobile-alt"></i> Редагувати телефони
+        </a>
+        <a th:href="@{/criterion}" class="btn-glass secondary">
+            <i class="fas fa-sliders-h"></i> Налаштувати критерії
+        </a>
+        <a th:href="@{/matrix}" class="btn-glass secondary">
+            <i class="fas fa-th"></i> Матриця оцінювання
+        </a>
+    </div>
+</div>
+</body>
+</html>

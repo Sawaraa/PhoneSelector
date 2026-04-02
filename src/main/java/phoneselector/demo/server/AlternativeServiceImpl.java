@@ -11,15 +11,17 @@ import java.util.List;
 public class AlternativeServiceImpl implements AlternativeService {
 
     private final AlternativeRepository alternativeRepository;
+    private final EvaluationService evaluationService;
 
-    public AlternativeServiceImpl(AlternativeRepository alternativeRepository) {
+    public AlternativeServiceImpl(AlternativeRepository alternativeRepository, EvaluationService evaluationService) {
         this.alternativeRepository = alternativeRepository;
+        this.evaluationService = evaluationService;
     }
 
     @Override
     @Transactional
-    public void save(Alternative alternative) {
-        alternativeRepository.save(alternative);
+    public Alternative save(Alternative alternative) {
+        return alternativeRepository.save(alternative);
     }
 
     @Override
@@ -38,9 +40,7 @@ public class AlternativeServiceImpl implements AlternativeService {
     @Override
     @Transactional
     public void delete(Long id) {
-        if (!alternativeRepository.existsById(id)) {
-            throw new RuntimeException("Неможливо видалити: запис не існує");
-        }
+        evaluationService.deleteByAlternativeId(id);
         alternativeRepository.deleteById(id);
     }
 
