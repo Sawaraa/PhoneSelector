@@ -11,6 +11,7 @@ import phoneselector.demo.server.CalculationService;
 import phoneselector.demo.server.CriterionService;
 import phoneselector.demo.server.EvaluationService;
 
+import java.util.Comparator;
 import java.util.List;
 import java.util.Map;
 import java.util.stream.Collectors;
@@ -48,10 +49,15 @@ public class ResultController {
                 })
                 .collect(Collectors.toList());
 
+        Criterion topCriterion = criteria.stream()
+                .max(Comparator.comparingDouble(Criterion::getWeight))
+                .orElse(null);
+
         model.addAttribute("alternatives", sortedAlternatives);
         model.addAttribute("criteria", criteria);
         model.addAttribute("ratings", ratings);
         model.addAttribute("allEvaluations", allEvaluations);
+        model.addAttribute("topCriterion", topCriterion);
 
         return "decision_results";
     }

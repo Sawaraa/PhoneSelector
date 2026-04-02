@@ -52,6 +52,30 @@
         </table>
     </div>
 
+    <div class="glass-container explanation-card">
+        <h3><i class="fas fa-lightbulb"></i> Як система обрала переможця?</h3>
+        <div class="explanation-content">
+            <div class="step">
+                <span class="step-number">1</span>
+                <p><strong>Нормалізація:</strong> Ми перевели реальні дані (грн, ГБ) у бали від 0 до 1 для об'єктивного порівняння.</p>
+            </div>
+            <div class="step">
+                <span class="step-number">2</span>
+                <p><strong>Пріоритети:</strong> Найважливішим критерієм у цьому розрахунку був
+                    <strong class="highlight-crit" th:text="${topCriterion != null ? topCriterion.name : 'загальний баланс'}">
+                        Назва критерію
+                    </strong>.
+                </p>
+            </div>
+            <div class="step">
+                <span class="step-number">3</span>
+                <p><strong>Результат:</strong> Перше місце посів
+                    <span class="winner-name" th:text="${alternatives[0].name}">Samsung</span>,
+                    оскільки він найкраще відповідає заданим параметрам.</p>
+            </div>
+        </div>
+    </div>
+
     <div class="actions">
         <a th:href="@{/alternative}" class="btn-glass secondary">
             <i class="fas fa-mobile-alt"></i> Редагувати телефони

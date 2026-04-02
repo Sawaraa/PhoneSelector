@@ -244,3 +244,57 @@ h1 i { font-size: 3rem; } /* Розмір іконки */
 .btn-back:hover i {
     transform: translateX(-3px);
 }
+
+.explanation-card {
+    margin-top: 40px;
+    padding: 25px;
+    text-align: left;
+    border-left: 5px solid #005eff;
+}
+
+.explanation-card h3 {
+    margin-top: 0;
+    color: #005eff;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.explanation-content {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 20px;
+    margin-top: 15px;
+}
+
+.step {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+}
+
+.step-number {
+    background: rgba(0, 255, 136, 0.2);
+    color: #fdfbfb;
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-weight: bold;
+    flex-shrink: 0;
+}
+
+.winner-name {
+    color: gold;
+    font-weight: bold;
+    text-shadow: 0 0 5px rgba(255, 215, 0, 0.3);
+}
+
+.highlight-crit {
+    color: #00d4ff; /* Блакитний колір для акценту на важливості */
+    text-transform: uppercase;
+    font-size: 0.95rem;
+    letter-spacing: 1px;
+}
