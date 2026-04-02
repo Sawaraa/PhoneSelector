@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>СППР: Ваші телефони</title>
+    <link rel="stylesheet" th:href="@{/style.css}">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+</head>
+<body>
+
+<div class="glass-container">
+
+    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 30px;">
+        <h1><i class="bi bi-phone"></i> Ваші телефони</h1>
+        <a th:href="@{/alternative/new}" class="btn-glass btn-green">
+            <i class="bi bi-plus-circle"></i> Додати новий
+        </a>
+    </div>
+
+    <table class="table-glass">
+        <thead>
+        <tr>
+            <th style="width: 5%">ID</th>
+            <th style="width: 25%">Назва</th>
+            <th style="width: 40%">Опис</th>
+            <th style="width: 15%">Дії</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:each="alt : ${alternatives}">
+            <td th:text="${alt.id}">1</td>
+            <td th:text="${alt.name}" style="font-weight: bold;">iPhone 15</td>
+            <td th:text="${alt.description}">Дуже дорогий та потужний телефон...</td>
+            <td>
+                <a th:href="@{/alternative/edit/{id}(id=${alt.id})}" class="action-icon edit" title="Редагувати">
+                    <i class="bi bi-pencil-square"></i>
+                </a>
+                <a th:href="@{/alternative/delete/{id}(id=${alt.id})}" class="action-icon delete" title="Видалити"
+                   onclick="return confirm('Ви впевнені, що хочете видалити цей телефон?')">
+                    <i class="bi bi-trash3"></i>
+                </a>
+            </td>
+        </tr>
+        <tr th:if="${#lists.isEmpty(alternatives)}">
+            <td colspan="5" style="text-align: center; padding: 50px; font-size: 1.2rem;">
+                <i class="bi bi-clipboard-x" style="font-size: 3rem; display: block; margin-bottom: 10px;"></i>
+                Список поки що порожній.
+            </td>
+        </tr>
+        </tbody>
+    </table>
+
+</div>
+
+</body>
+</html>

@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>СППР: Додати телефон</title>
+    <link rel="stylesheet" th:href="@{/style.css}">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+</head>
+<body>
+
+<div class="glass-container" style="max-width: 600px;"> <h1><i class="bi bi-plus-square"></i> Додати телефон</h1>
+
+    <form th:action="@{/alternative/save}" th:object="${alternative}" method="post">
+        <input type="hidden" th:field="*{id}" />
+
+        <div class="form-group">
+            <label for="name" class="form-label-big">Назва телефону:</label>
+            <input type="text" id="name" th:field="*{name}" class="input-glass"
+                   placeholder="Наприклад: iPhone 15 Pro, Samsung S24..." required>
+        </div>
+
+        <div class="form-group">
+            <label for="description" class="form-label-big">Опис:</label>
+            <textarea id="description" th:field="*{description}" class="input-glass"
+                      rows="5" placeholder="Вкажіть колір, магазин або особливості..."></textarea>
+        </div>
+
+        <div class="form-actions pt-3 border-top">
+            <a th:href="@{/alternative}" class="btn-glass btn-secondary">
+                <i class="bi bi-arrow-left"></i> Назад
+            </a>
+            <button type="submit" class="btn-glass btn-green">
+                <i class="bi bi-check-circle"></i> Зберегти телефон
+            </button>
+        </div>
+
+    </form>
+
+</div>
+
+</body>
+</html>

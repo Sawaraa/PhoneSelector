@@ -1,0 +1,167 @@
+/* Основні налаштування */
+body {
+    font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    background: linear-gradient(135deg, #a1c4fd 0%, #c2e9fb 100%); /* Красивий блакитний градієнт на фон */
+    background-attachment: fixed; /* Щоб фон не рухався при скролі */
+    margin: 0;
+    display: flex;
+    justify-content: center; /* Центруємо вміст горизонтально */
+    align-items: center; /* Центруємо вміст вертикально */
+    min-height: 100vh; /* На всю висоту екрана */
+    font-size: 18px; /* Робимо шрифт більшим загалом */
+    color: #333;
+}
+
+/* Напівпрозорий "скляний" контейнер для всього вмісту */
+.glass-container {
+    background: rgba(255, 255, 255, 0.4); /* Полупрозорий білий */
+    backdrop-filter: blur(10px); /* Ефект розмиття фону за склом */
+    border-radius: 20px;
+    padding: 40px;
+    box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.2); /* Красива тінь */
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    width: 90%;
+    max-width: 1000px; /* Трохи більше місця для таблиці */
+    text-align: center; /* Центруємо текст всередині */
+}
+
+/* Стиль для великих заголовків */
+h1 {
+    font-size: 2.5rem; /* Ще більше */
+    color: #1a73e8; /* Насичений блакитний */
+    margin-top: 0;
+    margin-bottom: 30px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+}
+
+h1 i { font-size: 3rem; } /* Розмір іконки */
+
+/* --- СТИЛІ ДЛЯ ТАБЛИЦІ (Список) --- */
+
+.table-glass {
+    width: 100%;
+    border-collapse: separate; /* Для закруглених кутів */
+    border-spacing: 0;
+    margin-top: 20px;
+    border-radius: 10px;
+    overflow: hidden; /* Щоб кути рядків теж були закруглені */
+    border: 1px solid rgba(0, 0, 0, 0.1);
+}
+
+.table-glass thead {
+    background: rgba(26, 115, 232, 0.7); /* Блакитний з прозорістю */
+    color: white;
+}
+
+.table-glass th, .table-glass td {
+    padding: 18px; /* Більші відступи */
+    text-align: left;
+    font-size: 1.1rem;
+}
+
+.table-glass tbody tr {
+    background: rgba(255, 255, 255, 0.2);
+}
+
+/* Ефект при наведенні на рядок */
+.table-glass tbody tr:hover {
+    background: rgba(255, 255, 255, 0.5);
+}
+
+.badge-score {
+    background-color: #d4edda;
+    color: #155724;
+    padding: 5px 10px;
+    border-radius: 5px;
+    font-weight: bold;
+}
+
+/* --- СТИЛІ ДЛЯ ФОРМИ (Створення) --- */
+
+.form-group {
+    margin-bottom: 25px;
+    text-align: left; /* Етикетки та поля вводу вліво */
+}
+
+.form-label-big {
+    font-size: 1.3rem;
+    font-weight: bold;
+    color: #333;
+    margin-bottom: 10px;
+    display: block;
+}
+
+.input-glass {
+    width: 100%;
+    padding: 15px;
+    font-size: 1.2rem;
+    background: rgba(255, 255, 255, 0.5);
+    border: 1px solid rgba(0, 0, 0, 0.1);
+    border-radius: 10px;
+    box-sizing: border-box;
+}
+
+.input-glass:focus {
+    outline: none;
+    border-color: #1a73e8;
+    background: rgba(255, 255, 255, 0.7);
+}
+
+/* --- КНОПКИ --- */
+
+/* Спільний стиль кнопок */
+.btn-glass {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 15px 30px;
+    font-size: 1.2rem;
+    border-radius: 10px;
+    text-decoration: none;
+    transition: all 0.3s ease;
+    border: none;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+/* Зелена кнопка Зберегти/Додати */
+.btn-green {
+    background-color: #28a745; /* Насичений зелений */
+    color: white !important;
+    box-shadow: 0 4px 15px rgba(40, 167, 69, 0.3);
+}
+
+.btn-green:hover {
+    background-color: #218838;
+    transform: translateY(-2px);
+}
+
+/* Сіра кнопка Назад */
+.btn-secondary {
+    background-color: rgba(108, 117, 125, 0.2);
+    color: #333 !important;
+}
+
+.btn-secondary:hover {
+    background-color: rgba(108, 117, 125, 0.4);
+}
+
+/* Блок з кнопками дій у формі */
+.form-actions {
+    display: flex;
+    justify-content: space-between; /* Розносимо кнопки */
+    margin-top: 30px;
+}
+
+/* Іконки редагування/видалення в таблиці */
+.action-icon {
+    font-size: 1.3rem;
+    color: #666;
+    margin: 0 5px;
+    transition: color 0.3s;
+}
+
+.action-icon.edit
